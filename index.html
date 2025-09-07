@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator App</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1f2937",
+              secondary: "#111827",
+              accent: "#3b82f6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-secondary text-white min-h-screen flex flex-col items-center justify-center"
+  >
+    <h1 class="text-3xl my-5">Calculator App</h1>
+    <div class="w-full max-w-sm p-6 rounded-2xl shadow-lg bg-primary">
+      <div
+        id="display"
+        class="text-right text-3xl mb-4 p-4 rounded-lg bg-gray-800 h-20 overflow-x-auto"
+      >
+        0
+      </div>
+
+      <hr class="mb-7" />
+
+      <div class="grid grid-cols-4 gap-4">
+        <!-- Row 1 -->
+        <button class="btn hover:bg-white/25" onclick="clearDisplay()">
+          C
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendOperator('/')">
+          /
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendOperator('*')">
+          ×
+        </button>
+        <button
+          class="btn text-accent hover:bg-white/25"
+          onclick="deleteLast()"
+        >
+          ⌫
+        </button>
+
+        <!-- Row 2 -->
+        <button class="btn hover:bg-white/25" onclick="appendNumber('7')">
+          7
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('8')">
+          8
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('9')">
+          9
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendOperator('-')">
+          −
+        </button>
+
+        <!-- Row 3 -->
+        <button class="btn hover:bg-white/25" onclick="appendNumber('4')">
+          4
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('5')">
+          5
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('6')">
+          6
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendOperator('+')">
+          +
+        </button>
+
+        <!-- Row 4 -->
+        <button class="btn hover:bg-white/25" onclick="appendNumber('1')">
+          1
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('2')">
+          2
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('3')">
+          3
+        </button>
+        <button
+          class="btn row-span-2 bg-accent text-white hover:bg-blue-600"
+          onclick="calculate()"
+        >
+          =
+        </button>
+
+        <!-- Row 5 -->
+        <button
+          class="btn hover:bg-white/25 col-span-2"
+          onclick="appendNumber('0')"
+        >
+          0
+        </button>
+        <button class="btn hover:bg-white/25" onclick="appendNumber('.')">
+          .
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
